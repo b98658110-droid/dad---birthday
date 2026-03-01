@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>С Днём Рождения, Папа! +5 фото</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: linear-gradient(145deg, #1a2f3f 0%, #1e3a4a 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: radial-gradient(circle at 30% 40%, rgba(255, 215, 150, 0.08) 0%, transparent 25%),
+                              radial-gradient(circle at 80% 70%, rgba(255, 200, 120, 0.08) 0%, transparent 30%);
+            pointer-events: none;
+        }
+
+        .card {
+            max-width: 1200px;
+            width: 100%;
+            background: rgba(255, 250, 240, 0.9);
+            backdrop-filter: blur(4px);
+            border-radius: 60px 60px 40px 40px;
+            box-shadow: 0 25px 50px -8px rgba(0, 0, 0, 0.5), 0 0 0 2px #f7d9aa inset, 0 0 0 4px #b37b5e inset;
+            padding: 30px 25px 50px 25px;
+            position: relative;
+            z-index: 10;
+            border: 2px solid #ffd78c;
+        }
+
+        .card h1 {
+            font-size: 3.2rem;
+            text-align: center;
+            color: #4b2e1b;
+            text-shadow: 3px 3px 0 #f9d48b, 5px 5px 0 rgba(120, 68, 20, 0.2);
+            letter-spacing: 2px;
+            font-weight: 800;
+            margin-bottom: 10px;
+            line-height: 1.2;
+        }
+
+        .sub {
+            text-align: center;
+            font-size: 1.8rem;
+            color: #7b4a2c;
+            background: #ffedc9;
+            display: inline-block;
+            padding: 10px 30px;
+            margin: 0 auto 30px;
+            border-radius: 60px;
+            box-shadow: 0 6px 0 #b27d4e;
+            font-weight: 600;
+            border: 2px solid #dba56d;
+        }
+
+        .gallery {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 25px;
+            margin: 40px 0 30px;
+        }
+
+        .photo-frame {
+            flex: 1 1 200px;
+            max-width: 220px;
+            background: #fff9ef;
+            padding: 12px 12px 25px 12px;
+            border-radius: 25px 25px 15px 15px;
+            box-shadow: 0 10px 0 #7c5d40, 0 15px 20px -8px black;
+            transition: transform 0.2s, box-shadow 0.2s;
+            border: 2px solid #dba26b;
+        }
+
+        .photo-frame:hover {
+            transform: translateY(-6px) rotate(0.5deg);
+            box-shadow: 0 16px 0 #7c5d40, 0 22px 28px -8px black;
+        }
+
+        .photo-frame img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 18px;
+            border: 4px solid #b4814a;
+            background: #ad7a55;
+            display: block;
+        }
+
+        .photo-caption {
+            text-align: center;
+            margin-top: 10px;
+            font-weight: 600;
+            color: #442f1f;
+            background: #ffdbb5;
+            padding: 5px 8px;
+            border-radius: 30px;
+            font-size: 1rem;
+            border: 2px solid #af7643;
+        }
+
+        .signature {
+            text-align: right;
+            font-size: 1.5rem;
+            font-style: italic;
+            color: #2d1d0f;
+            margin: 20px 0 10px;
+            padding-right: 20px;
+            border-bottom: 3px dashed #b48b5a;
+            padding-bottom: 10px;
+        }
+
+        .surprise-button {
+            background: #cb7b3c;
+            border: none;
+            padding: 22px 50px;
+            border-radius: 60px;
+            font-size: 2.2rem;
+            font-weight: bold;
+            color: #fff9e3;
+            text-shadow: 2px 2px 0 #6b3f15;
+            box-shadow: 0 15px 0 #794a20, 0 10px 25px black;
+            cursor: pointer;
+            transition: 0.07s linear;
+            margin: 25px auto 15px;
+            display: block;
+            border: 3px solid #ffc489;
+            letter-spacing: 2px;
+        }
+
+        .surprise-button:active {
+            transform: translateY(10px);
+            box-shadow: 0 5px 0 #794a20, 0 10px 20px black;
+        }
+
+        .poem-box {
+            background: #faead3;
+            border-radius: 80px 80px 40px 40px;
+            padding: 40px 35px;
+            margin: 40px 0 20px;
+            border: 5px solid #c99b69;
+            box-shadow: inset 0 0 30px #ffe5b9, 0 15px 15px rgba(0, 0, 0, 0.2);
+            font-size: 1.7rem;
+            line-height: 2.5rem;
+            color: #2f1d0e;
+            text-align: center;
+            font-family: 'Georgia', 'Times New Roman', serif;
+            font-style: italic;
+            transition: 0.4s;
+        }
+
+        .poem-box p {
+            margin: 15px 0;
+        }
+
+        .poem-box .verse-sign {
+            font-size: 3rem;
+            opacity: 0.3;
+            font-family: serif;
+            margin: 0 10px;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .footnote {
+            margin-top: 30px;
+            color: #ffeecd;
+            font-size: 1.4rem;
+            text-align: center;
+            background: #4a3627b3;
+            padding: 10px 25px;
+            border-radius: 60px;
+            width: fit-content;
+            margin-left: auto;
+            margin-right: auto;
+            border: 2px solid #ffc489;
+        }
+
+        /* фото после стихов */
+        .final-photo-section {
+            margin-top: 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .final-photo-frame {
+            max-width: 350px;
+            width: 100%;
+            background: #fff9ef;
+            padding: 20px 20px 30px 20px;
+            border-radius: 40px 40px 25px 25px;
+            box-shadow: 0 15px 0 #7c5d40, 0 20px 30px -5px black;
+            border: 3px solid #dba26b;
+            margin-bottom: 15px;
+        }
+
+        .final-photo-frame img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 25px;
+            border: 5px solid #b4814a;
+            background: #ad7a55;
+        }
+
+        .final-caption {
+            text-align: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #3d2b18;
+            background: #ffe4b1;
+            padding: 10px 25px;
+            border-radius: 50px;
+            border: 3px solid #b27d46;
+            display: inline-block;
+        }
+
+        @media (max-width: 700px) {
+            .card h1 { font-size: 2.4rem; }
+            .sub { font-size: 1.4rem; }
+            .surprise-button { font-size: 1.8rem; padding: 16px 30px; }
+            .poem-box { font-size: 1.3rem; line-height: 2rem; padding: 25px 15px; }
+            .photo-frame { max-width: 180px; }
+            .final-photo-frame { max-width: 280px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>🎉 С ДНЁМ РОЖДЕНИЯ, ПАПА! 🎉</h1>
+        <div class="sub">от Фарруха ❤️</div>
+
+        <!-- ГАЛЕРЕЯ ИЗ 5 ФОТО (photo4.jpg в самом начале) -->
+        <div class="gallery">
+            <!-- 1. photo4.jpg - теперь первый -->
+            <div class="photo-frame">
+                <img src="photo4.jpg" alt="Папа фото 4" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 200%22><rect width=%22200%22 height=%22200%22 fill=%22%23b4824e%22/><text x=%2220%22 y=%22120%22 font-size=%2220%22 fill=%22%23fff5e0%22>📸 photo4</text></svg>'">
+                <div class="photo-caption">✨ Самый лучший</div>
+            </div>
+            <!-- 2. photo1.jpg -->
+            <div class="photo-frame">
+                <img src="photo1.jpg" alt="Папа фото 1" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 200%22><rect width=%22200%22 height=%22200%22 fill=%22%23b4824e%22/><text x=%2220%22 y=%22120%22 font-size=%2220%22 fill=%22%23fff5e0%22>📸 photo1</text></svg>'">
+                <div class="photo-caption">🏡 Любимый папа</div>
+            </div>
+            <!-- 3. photo2.jpg -->
+            <div class="photo-frame">
+                <img src="photo2.jpg" alt="Папа фото 2" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 200%22><rect width=%22200%22 height=%22200%22 fill=%22%239f6e42%22/><text x=%2220%22 y=%22120%22 font-size=%2220%22 fill=%22%23ffffea%22>📸 photo2</text></svg>'">
+                <div class="photo-caption">💪 Самый сильный</div>
+            </div>
+            <!-- 4. photo3.jpg -->
+            <div class="photo-frame">
+                <img src="photo3.jpg" alt="Папа фото 3" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 200%22><rect width=%22200%22 height=%22200%22 fill=%22%23b77b41%22/><text x=%2220%22 y=%22120%22 font-size=%2220%22 fill=%22%23fffae5%22>📸 photo3</text></svg>'">
+                <div class="photo-caption">🌟 Рядом с тобой тепло</div>
+            </div>
+        </div>
+
+        <div class="signature">
+            ⸻ с любовью, Фаррух
+        </div>
+
+        <!-- Кнопка-сюрприз (стихи) -->
+        <button class="surprise-button" id="surpriseBtn">🎁 СЮРПРИЗ 🎁</button>
+
+        <!-- Блок со стихами (скрыт) + фото5 после стихов -->
+        <div id="poemContainer" class="poem-box hidden">
+            <span class="verse-sign">❝</span>
+            <p>Ты — мой главный пример и опора,<br>
+            С тобой даже тусклое утро красно.<br>
+            Спасибо за мудрость, тепло и заботу,<br>
+            За то, что в душе у тебя так светло.</p>
+            <p>Желаю здоровья на сотню годочков,<br>
+            Чтоб сердце стучало задорно и вслух.<br>
+            Пусть внуки приносят цветные носочки,<br>
+            И каждый твой день будет радостным, друг!</p>
+            <p>Ты лучший отец, это точно, без лести,<br>
+            Горжусь и люблю, повторяя вновь.<br>
+            Пусть сбудутся самые добрые вести,<br>
+            И вечною будет отцовская кровь.</p>
+            <span class="verse-sign">❞</span>
+            <p style="font-size: 1.3rem; margin-top: 20px;">❤️ Твой Фаррух</p>
+
+            <!-- ФОТО №5 ПОСЛЕ СТИХОВ (самый конец) -->
+            <div class="final-photo-section">
+                <div class="final-photo-frame">
+                    <img src="photo5.jpg" alt="Папа фото 5 финальное" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 300 250%22><rect width=%22300%22 height=%22250%22 fill=%22%239f6d3f%22/><text x=%2240%22 y=%22140%22 font-size=%2228%22 fill=%22%23fffae5%22>✨ photo5 ✨</text></svg>'">
+                </div>
+                <div class="final-caption">
+                    🌹 Папа, ты в моём сердце всегда 🌹
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="footnote">
+        🥳 5 фото + стихи для самого родного! 🥳
+    </div>
+
+    <script>
+        (function() {
+            const surpriseBtn = document.getElementById('surpriseBtn');
+            const poemBox = document.getElementById('poemContainer');
+            let isPoemVisible = false;
+
+            function revealPoem() {
+                if (!isPoemVisible) {
+                    poemBox.classList.remove('hidden');
+                    surpriseBtn.textContent = '🎉 СТИХИ И ФОТО 🎉';
+                    setTimeout(() => {
+                        poemBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    }, 150);
+                    isPoemVisible = true;
+                } else {
+                    surpriseBtn.textContent = '📖 ЕЩЁ РАЗ С ПРАЗДНИКОМ 📖';
+                    alert('Папочка, обнимаю! Стихи и фото для тебя ❤️');
+                }
+            }
+
+            surpriseBtn.addEventListener('click', revealPoem);
+
+            window.addEventListener('load', function() {
+                console.log("🎈 Сайт с 5 фото для папы от Фарруха загружен!");
+                const title = document.querySelector('.card h1');
+                if (title) {
+                    title.style.transition = '0.5s';
+                    title.style.transform = 'scale(1.02)';
+                    setTimeout(() => { title.style.transform = 'scale(1)'; }, 300);
+                }
+            });
+        })();
+    </script>
+
+    <!-- небольшой дополнительный эффект -->
+    <script>
+        (function secondary() {
+            const btn = document.getElementById('surpriseBtn');
+            const poem = document.getElementById('poemContainer');
+            btn.addEventListener('dblclick', function(e) {
+                if (!poem.classList.contains('hidden')) {
+                    poem.style.transition = 'background 0.2s';
+                    poem.style.background = '#ffdfb0';
+                    setTimeout(() => poem.style.background = '#faead3', 400);
+                }
+            });
+        })();
+    </script>
+</body>
+</html>
